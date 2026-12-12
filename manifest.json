@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "CSDNGreener",
   "version": "1.0.0",
-  "description": "CSDN广告过滤免登录。\n只是不想安装脚本，所以改为扩展。\nGitHub：https://github.com/heyshuo/CSDNGreener",
+  "description": "CSDN广告过滤免登录。\nGitHub：https://github.com/heyshuo/CSDNGreener",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
