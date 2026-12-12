@@ -1,0 +1,271 @@
+/* CSDNGreener - 设置面板样式 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px 100px;
+}
+
+.config-header {
+  background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 50%, #6366f1 100%);
+  color: #fff;
+  padding: 28px;
+  border-radius: 20px 20px 0 0;
+}
+
+.config-header .title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+}
+
+.config-header p {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.configContainer {
+  background: #fff;
+  padding: 24px;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.config-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+@media screen and (max-width: 700px) {
+  .config-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.config-section {
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 14px;
+  border: 1px solid rgba(203, 213, 225, 0.6);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s;
+}
+
+.config-section:hover {
+  border-color: rgba(147, 197, 253, 0.6);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
+}
+
+.config-section .bold {
+  font-size: 16px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 14px;
+  display: block;
+  letter-spacing: 0.3px;
+}
+
+.config-section p {
+  margin: 0 0 10px 0;
+  line-height: 1.5;
+  color: #475569;
+  font-size: 13px;
+}
+
+.config-section label {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  margin: 4px 0;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+  color: #334155;
+  line-height: 1.4;
+  border-radius: 8px;
+}
+
+.config-section label:hover {
+  background: rgba(59, 130, 246, 0.08);
+  color: #1e40af;
+}
+
+.config-section input[type="checkbox"],
+.config-section input[type="radio"] {
+  margin-right: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* 复选框 -> 开关样式 */
+.config-section input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  position: relative;
+  transition: background 0.25s ease;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.config-section input[type="checkbox"]::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.config-section input[type="checkbox"]:checked {
+  background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
+}
+
+.config-section input[type="checkbox"]:checked::after {
+  transform: translateX(16px);
+}
+
+/* 单选框 -> 圆点样式 */
+.config-section input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #cbd5e1;
+  border-radius: 50%;
+  background: #fff;
+  position: relative;
+  transition: border-color 0.2s ease;
+}
+
+.config-section input[type="radio"]:checked {
+  border-color: #3b82f6;
+}
+
+.config-section input[type="radio"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
+  transform: translate(-50%, -50%);
+}
+
+.config-section label:has(input[type="radio"]:checked) {
+  background: rgba(59, 130, 246, 0.1);
+  color: #1e40af;
+  box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.35);
+}
+
+.config-section input[type="text"],
+.config-section input[type="file"] {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  border-radius: 10px;
+  font-size: 14px;
+  transition: all 0.3s;
+  background: #fff;
+}
+
+.config-section input[type="text"]:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+/* 按钮 */
+.saveButton {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  border: none;
+  color: #fff;
+  padding: 10px 22px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(34, 197, 94, 0.25);
+}
+
+.saveButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+}
+
+.saveButton.cancel {
+  background: #9ca3af;
+  box-shadow: 0 2px 6px rgba(107, 114, 128, 0.2);
+}
+
+.saveButton.cancel:hover {
+  background: #6b7280;
+}
+
+.saveButton.danger {
+  background: #ef4444;
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.25);
+}
+
+.saveButton.danger:hover {
+  background: #dc2626;
+}
+
+/* 底部按钮栏 */
+.config-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(248, 250, 252, 0.98);
+  backdrop-filter: blur(10px);
+  padding: 16px 28px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid rgba(226, 232, 240, 0.6);
+  z-index: 100;
+}
+
+/* 提示 */
+.toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #334155;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 200;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}

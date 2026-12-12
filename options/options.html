@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSDNGreener - 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="config-header">
+      <p class="title">CSDNGreener 设置面板</p>
+      <p>配置会立即生效，下次打开 CSDN 页面自动应用</p>
+    </div>
+
+    <div class="configContainer">
+      <div class="config-grid">
+        <!-- 版式设置 -->
+        <div class="config-section">
+          <span class="bold">屏幕版式适配</span>
+          <div style="display: grid; gap: 8px;">
+            <label style="color: #22c55e; font-weight: bold;"><input name="displayMode" type="radio" value="ai" id="scr-ai"> ⭐⭐⭐ 智能模式 (推荐默认)</label>
+            <label><input name="displayMode" type="radio" value="sm" id="scr-sm"> 平铺模式 (&lt; 1200px)</label>
+            <label><input name="displayMode" type="radio" value="md" id="scr-md"> 适应模式 (1200-1380px)</label>
+            <label><input name="displayMode" type="radio" value="lg" id="scr-lg"> 居中模式 (1380-1550px)</label>
+            <label><input name="displayMode" type="radio" value="fo" id="scr-fo"> 沉浸模式 (无侧栏)</label>
+            <label style="color: #ff6b35; font-weight: bold;"><input name="displayMode" type="radio" value="hd" id="scr-hd"> ⭐ 高分辨率模式 (1920px+)</label>
+          </div>
+        </div>
+
+        <!-- 通用设定 -->
+        <div class="config-section">
+          <span class="bold">通用设定</span>
+          <p><strong>自定义背景图：</strong></p>
+          <input type="text" id="backgroundImgUrl" placeholder="图片URL或Base64" style="border-radius: 4px; border: 1px solid #d1d5db; padding: 8px; width: 100%; margin-bottom: 8px; font-size: 13px;">
+          <input accept="image/*" id="upload_bg" type="file" style="margin-bottom: 15px; font-size: 12px;">
+          <label><input type="checkbox" id="toggle-recommend-button"> 显示推荐内容</label>
+          <label><input type="checkbox" id="toggle-shop-button"> 显示小店</label>
+          <label><input type="checkbox" id="toggle-whitetheme-button"> 白色主题 &amp; Dark Reader兼容</label>
+          <label><input type="checkbox" id="toggle-autosize-button"> 宽度自动适应</label>
+          <label><input type="checkbox" id="toggle-autohidetoolbar-button"> 向下滚动自动隐藏顶栏</label>
+          <label><input type="checkbox" id="toggle-autohidebottombar-button"> 始终隐藏底栏</label>
+          <label><input type="checkbox" id="toggle-writeblog-button"> 显示发布按钮</label>
+        </div>
+
+        <!-- 右侧栏定制 -->
+        <div class="config-section" style="grid-column: 1 / -1;">
+          <span class="bold">右侧栏定制</span>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px 15px; margin-top: 10px;">
+            <label><input type="checkbox" id="toggle-authorcard-button"> 显示作者名片</label>
+            <label><input type="checkbox" id="toggle-searchblog-button"> 显示搜博主文章</label>
+            <label><input type="checkbox" id="toggle-newarticle-button"> 显示最新文章</label>
+            <label><input type="checkbox" id="toggle-hotarticle-button"> 显示热门文章</label>
+            <label><input type="checkbox" id="toggle-newcomments-button"> 显示最新评论</label>
+            <label><input type="checkbox" id="toggle-kindperson-button"> 显示分类专栏</label>
+            <label><input type="checkbox" id="toggle-recommendarticle-button"> 显示推荐文章</label>
+            <label><input type="checkbox" id="toggle-archive-button"> 显示归档</label>
+            <label style="grid-column: 1 / -1;"><input type="checkbox" id="toggle-content-button"> 显示目录</label>
+          </div>
+        </div>
+
+        <!-- 配置管理 -->
+        <div class="config-section" style="grid-column: 1 / -1;">
+          <span class="bold">配置管理</span>
+          <p>备份和恢复您的个性化设置</p>
+          <div style="display: flex; flex-direction: column; gap: 10px; max-width: 400px;">
+            <button id="exportConfigBtn" class="saveButton">导出配置</button>
+            <button id="importConfigBtn" class="saveButton">导入配置</button>
+            <button id="resetConfigBtn" class="saveButton danger">重置配置</button>
+          </div>
+          <input type="file" id="importConfigFile" accept=".json" style="display: none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="config-footer">
+      <button class="saveButton cancel" id="cancelBtn">取消</button>
+      <button class="saveButton" id="saveBtn">保存设置</button>
+    </div>
+
+    <div id="toast" class="toast" style="display:none;"></div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
