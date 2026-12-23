@@ -9,7 +9,7 @@ const STORAGE_KEY = 'csdn_cleaner_config_v1';
 
 // 默认配置（沿用原脚本 defaultConfig 结构）
 const DEFAULT_CONFIG = {
-    version: '1.0.2',
+    version: '1.0.3',
     layout: 'ai', // ai | sm | md | lg | fo | hd
     display: {
         recommend: false,
@@ -144,7 +144,7 @@ const configManager = {
 };
 
 // 顶层变量（供 content.js 使用）
-const version = '1.0.2';
+const version = '1.0.3';
 let currentURL = window.location.href;
 if (currentURL.indexOf('?') !== -1) {
     currentURL = currentURL.substring(0, currentURL.indexOf('?'));
