@@ -8,7 +8,7 @@
 const STORAGE_KEY = 'csdn_cleaner_config_v1';
 
 const DEFAULT_CONFIG = {
-    version: '1.0.0',
+    version: '1.0.2',
     layout: 'ai',
     display: {
         recommend: false,
