@@ -61,5 +61,6 @@ csdn-cleaner/
 
 ## 许可证
 
-- 本扩展：GNU AGPL-3.0，见 [LICENSE](LICENSE)
 - 第三方库：[jQuery](vendor/jquery-3.7.1.min.js) 采用 MIT 许可，版权归 OpenJS Foundation 及其贡献者，详见 <https://jquery.org/license/>
+
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
