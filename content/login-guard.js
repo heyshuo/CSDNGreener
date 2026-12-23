@@ -30,7 +30,7 @@ const loginGuard = {
         var tip = document.createElement('div');
         tip.id = 'cg-login-guard-tip';
         tip.style.cssText = 'position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:999999;background:linear-gradient(135deg,#0ea5e9,#3b82f6);color:#fff;font-size:13px;padding:9px 16px;border-radius:10px;box-shadow:0 8px 24px rgba(59,130,246,.35);cursor:pointer;user-select:none;';
-        tip.textContent = '已拦截自动跳转登录页（点我手动登录）';
+        tip.textContent = '🍃 已拦截自动跳转登录页（点我手动登录）';
         tip.onclick = function () {
             loginGuard.allowOnce = true;
             try { chrome.storage.local.set({ [LOGIN_MARK_KEY]: Date.now() }); } catch (err) {}

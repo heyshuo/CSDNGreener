@@ -203,6 +203,11 @@ class AdCleaner {
                 }
             });
         }, interval);
+
+        // 增加进度条
+        if (window.progressor && typeof progressor.incProgress === 'function') {
+            progressor.incProgress(10);
+        }
     }
 
     startContinuousCleaning(type) {
