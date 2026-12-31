@@ -1,0 +1,47 @@
+name: 打包扩展
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 校验标签与 manifest 版本一致
+        run: |
+          tag_version="${GITHUB_REF_NAME#v}"
+          manifest_version="$(jq -r '.version' manifest.json)"
+          if [ "$tag_version" != "$manifest_version" ]; then
+            echo "::error::标签 ${GITHUB_REF_NAME} 与 manifest.json 版本 ${manifest_version} 不一致"
+            exit 1
+          fi
+          echo "TAG_VERSION=$tag_version" >> "$GITHUB_ENV"
+
+      - name: 语法与 JSON 检查
+        run: |
+          set -e
+          find . -name '*.js' -not -path './vendor/*' -print0 | xargs -0 -n1 node --check
+          jq -e . manifest.json > /dev/null
+          jq -e . _locales/zh_CN/messages.json > /dev/null
+
+      - name: 打包为 zip
+        run: |
+          zip -r "CSDNGreener-v${TAG_VERSION}.zip" \
+            manifest.json background.js \
+            shared content options vendor icons _locales \
+            README.md LICENSE
+
+      - name: 创建 Release 并上传 zip
+        uses: softprops/action-gh-release@v2
+        with:
+          files: CSDNGreener-v*.zip
+          fail_on_unmatched_files: true
+          generate_release_notes: true

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "default_locale": "zh_CN",
   "description": "__MSG_extensionDescription__",
   "icons": {
@@ -9,10 +9,7 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "permissions": [
-    "storage",
-    "tabs"
-  ],
+  "permissions": ["storage", "tabs"],
   "background": {
     "service_worker": "background.js"
   },
@@ -27,11 +24,16 @@
   "options_page": "options/options.html",
   "content_scripts": [
     {
-      "matches": [
-        "*://*.csdn.net/*"
-      ],
+      "matches": ["*://*.csdn.net/*"],
+      "js": ["content/page-main.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://*.csdn.net/*"],
       "js": [
         "vendor/jquery-3.7.1.min.js",
+        "shared/config.js",
         "content/storage.js",
         "content/style-manager.js",
         "content/layouts.js",
@@ -39,7 +41,8 @@
         "content/copy-enhancer.js",
         "content/login-guard.js",
         "content/ui.js",
-        "content/content.js"
+        "content/content.js",
+        "content/login-guard-page.js"
       ],
       "run_at": "document_end"
     }

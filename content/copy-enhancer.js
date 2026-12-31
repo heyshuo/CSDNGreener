@@ -1,89 +1,45 @@
-// ============================================
-// CSDNGreener - 复制增强系统
-// 迁移自原脚本 CopyEnhancer，GM_setClipboard 改为 navigator.clipboard
-// ============================================
-
-'use strict';
+"use strict";
 
 class CopyEnhancer {
-    constructor() {}
+  constructor() {
+    this.initialized = false;
+  }
 
-    // 启用免登录复制功能
-    enableFreeLoginCopy() {
-        $('.hljs-button').removeClass('signin');
-        $('.hljs-button').addClass('{2}');
+  init() {
+    if (this.initialized) return;
+    this.initialized = true;
+    $(document).on("click.csdngreener", ".hljs-button", async (event) => {
+      const button = $(event.currentTarget);
+      const code = button.closest(".opt-box").siblings("code").text();
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error("剪贴板不可用");
+        await navigator.clipboard.writeText(code);
+        this.showStatus(button, "复制成功");
+      } catch (_) {
+        this.showStatus(button, "复制失败");
+      }
+    });
+  }
 
-        $('.hljs-button').attr('data-title', '免登录复制');
+  showStatus(button, text) {
+    const previous = button.attr("data-title");
+    button.attr("data-title", text);
+    clearTimeout(button[0]._copyStatusTimer);
+    button[0]._copyStatusTimer = setTimeout(
+      () => button.attr("data-title", previous || "免登录复制"),
+      2000,
+    );
+  }
 
-        $('.hljs-button').attr('onclick',
-            "$(this).attr('data-title', '复制成功');setTimeout(function(){$('.hljs-button').attr('data-title', '免登录复制');},3500);");
-
-        $('#content_views').unbind('copy');
-    }
-
-    // 去除剪贴板劫持
-    removeClipboardHijacking() {
-        $('code').attr('onclick', 'mdcp.copyCode(event)');
-
-        try {
-            Object.defineProperty(window, 'articleType', {
-                value: 0,
-                writable: false,
-                configurable: false,
-            });
-        } catch (err) {
-            Logger.warn('CopyEnhancer: 无法设置articleType属性');
-        }
-
-        if (typeof csdn !== 'undefined' && csdn.copyright && typeof csdn.copyright.init === 'function') {
-            csdn.copyright.init('', '', '');
-        }
-    }
-
-    // 增强代码复制功能
-    enhanceCodeCopy() {
-        $('.hljs-button').click(function () {
-            var code = $(this).closest('.opt-box').siblings('code').text();
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(code).catch(() => {});
-            }
-        });
-    }
-
-    // 修复复制限制
-    fixCopyRestrictions() {
-        $('code').css('user-select', 'auto');
-        $('#content_views').css('user-select', 'auto');
-        $('pre').css('user-select', 'auto');
-    }
-
-    // 应用所有复制增强功能
-    applyAll(options = {}) {
-        const defaultOptions = {
-            freeLoginCopy: true,
-            removeHijacking: true,
-            enhanceCode: true,
-            fixRestrictions: true,
-        };
-
-        const opts = { ...defaultOptions, ...options };
-
-        if (opts.freeLoginCopy) {
-            this.enableFreeLoginCopy();
-        }
-
-        if (opts.removeHijacking) {
-            this.removeClipboardHijacking();
-        }
-
-        if (opts.enhanceCode) {
-            this.enhanceCodeCopy();
-        }
-
-        if (opts.fixRestrictions) {
-            this.fixCopyRestrictions();
-        }
-    }
+  apply() {
+    this.init();
+    $(".hljs-button")
+      .removeClass("signin")
+      .attr("data-title", "免登录复制")
+      .removeAttr("onclick");
+    $("code").removeAttr("onclick");
+    $("code, pre, #content_views").css("user-select", "text");
+  }
 }
 
 const copyEnhancer = new CopyEnhancer();
